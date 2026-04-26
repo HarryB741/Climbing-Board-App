@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.climbingboardapp.HomeFragment"
+        android:label="Home"
+        />
+
+    <fragment
+        android:id="@+id/addBoardFragment"
+        android:name="com.example.climbingboardapp.AddBoardFragment"
+        android:label="Add Board"
+        />
+    <fragment
+        android:id="@+id/holdMappingFragment"
+        android:name="com.example.climbingboardapp.HoldMappingFragment"
+        android:label="Hold Mapping"
+        />
+
+    <fragment
+        android:id="@+id/createClimbFragment"
+        android:name="com.example.climbingboardapp.CreateClimbFragment"
+        android:label="Create Climb"
+        />
+
+    <fragment
+        android:id="@+id/climbViewFragment"
+        android:name="com.example.climbingboardapp.ClimbViewFragment"
+        android:label="Climb View"
+        />
+
+    <fragment
+        android:id="@+id/climbListFragment"
+        android:name="com.example.climbingboardapp.ClimbListFragment"
+        android:label="Climbs List"
+        />
+
+</navigation>
