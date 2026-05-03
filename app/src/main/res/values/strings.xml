@@ -13,4 +13,7 @@
     <string name="choose_from_gallery">Choose from Gallery</string>
     <string name="enter_board_name">Enter board name</string>
     <string name="save_board">Save Board</string>
+    <string name="board_preview_desc">Board Preview</string>
+    <string name="select_from">Select from...</string>
+    <string name="board_name_label">Board name...</string>
 </resources>
