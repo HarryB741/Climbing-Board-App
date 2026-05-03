@@ -14,6 +14,16 @@
     <string name="enter_board_name">Enter board name</string>
     <string name="save_board">Save Board</string>
     <string name="board_preview_desc">Board Preview</string>
-    <string name="select_from">Select from...</string>
-    <string name="board_name_label">Board name...</string>
+    <string name="select_from">Select from&#8230;</string>
+    <string name="board_name_label">Board name&#8230;</string>
+    <string name="tap_each_hold_on_the_board">Tap each hold on the board</string>
+    <string name="holds_mapped_0">Holds mapped: 0</string>
+    <string name="clear_all_holds">Clear All Holds</string>
+    <string name="save_and_continue">Save and Continue</string>
+    <string name="map_holds">Map Holds</string>
+    <string name="tap_image_to_add_hold">Tap the image to add a hold&#8230;</string>
+    <string name="holds_mapped_format">Holds mapped: %d</string>
+    <string name="undo_last">Undo Last</string>
+    <string name="please_map_at_least_one">Please map at least one hold</string>
+    <string name="save">Save</string>
 </resources>

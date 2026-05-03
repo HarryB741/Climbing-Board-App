@@ -86,7 +86,12 @@ class AddBoardFragment : Fragment() {
                     "Please select or take a photo", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            findNavController().navigate(R.id.holdMappingFragment)
+
+            val bundle = Bundle().apply {
+                putString("imageUri", selectedImageUri.toString())
+                putString("boardName", boardName)
+            }
+            findNavController().navigate(R.id.holdMappingFragment, bundle)
         }
     }
 
