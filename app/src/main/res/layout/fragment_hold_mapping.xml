@@ -21,10 +21,8 @@
     <FrameLayout
         android:id="@+id/frameBoard"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="300dp"
         android:layout_marginTop="16dp"
-        android:background="#333333"
-        app:layout_constraintBottom_toTopOf="@+id/tvInstruction"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvHoldMappingTitle">
@@ -47,9 +45,10 @@
         android:id="@+id/tvInstruction"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:layout_marginBottom="8dp"
         android:text="@string/tap_image_to_add_hold"
-        app:layout_constraintBottom_toTopOf="@+id/tvHoldCount"
+        app:layout_constraintTop_toBottomOf="@id/frameBoard"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -57,9 +56,10 @@
         android:id="@+id/tvHoldCount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
         android:layout_marginBottom="16dp"
         android:text="@string/holds_mapped_0"
-        app:layout_constraintBottom_toTopOf="@+id/llButtons"
+        app:layout_constraintTop_toBottomOf="@id/tvInstruction"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -67,9 +67,10 @@
         android:id="@+id/llButtons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:layout_marginBottom="16dp"
         android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@+id/btnSaveHolds">
+        app:layout_constraintTop_toBottomOf="@id/tvHoldCount">
 
         <Button
             android:id="@+id/btnUndoHold"
@@ -92,12 +93,13 @@
 
     <Button
         android:id="@+id/btnSaveHolds"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:backgroundTint="#4CAF50"
         android:text="@string/save"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:rippleColor="#FFFFFF" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -26,6 +26,7 @@
     <string name="undo_last">Undo Last</string>
     <string name="please_map_at_least_one">Please map at least one hold</string>
     <string name="save">Save</string>
+    <string name="create_climb_screen_title">Create Climb</string>
     <string name="create_climb_title">Tap holds to create a climb</string>
     <string name="holds_selected_format">Holds selected: %d</string>
     <string name="climb_name_hint">Enter climb name</string>
