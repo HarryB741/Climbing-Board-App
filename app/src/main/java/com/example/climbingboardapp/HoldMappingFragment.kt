@@ -19,12 +19,14 @@ class HoldMappingFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_hold_mapping, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Initialize UI components
         val ivBoardImage = view.findViewById<ImageView>(R.id.ivBoardImage)
         val holdOverlayView = view.findViewById<HoldOverlayView>(R.id.holdOverlayView)
         val tvHoldCount = view.findViewById<TextView>(R.id.tvHoldCount)
@@ -32,25 +34,31 @@ class HoldMappingFragment : Fragment() {
         val btnClearHolds = view.findViewById<Button>(R.id.btnClearHolds)
         val btnSaveHolds = view.findViewById<Button>(R.id.btnSaveHolds)
 
+        // Retrieve the image URI and board name from navigation arguments
         val imageUriString = arguments?.getString("imageUri")
         val boardName = arguments?.getString("boardName")
 
+        // Display the board image using the URI
         if (imageUriString != null) {
             ivBoardImage.setImageURI(imageUriString.toUri())
         }
 
+        // Update the counter text whenever a new hold is added or removed
         holdOverlayView.setOnHoldCountChangedListener { count ->
             tvHoldCount.text = getString(R.string.holds_mapped_format, count)
         }
 
+        // Undo the last hold
         btnUndoHold.setOnClickListener {
             holdOverlayView.undoLastHold()
         }
 
+        // Remove all holds
         btnClearHolds.setOnClickListener {
             holdOverlayView.clearHolds()
         }
 
+        // Validate that holds exist. then navigate to the climb creation screen
         btnSaveHolds.setOnClickListener {
             val holds = holdOverlayView.getHolds()
             if (holds.isEmpty()) {
@@ -62,6 +70,7 @@ class HoldMappingFragment : Fragment() {
                 return@setOnClickListener
             }
 
+            // Turn holds into a string format (x1,y1;x2,y2) for passing between fragments
             val holdsString = holds.joinToString(";") { "${it.x},${it.y}" }
 
             val bundle = Bundle().apply {

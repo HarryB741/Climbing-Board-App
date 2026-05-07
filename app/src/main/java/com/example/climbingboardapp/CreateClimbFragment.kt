@@ -23,12 +23,14 @@ class CreateClimbFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_create_climb, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Initialize UI components
         val ivBoard = view.findViewById<ImageView>(R.id.ivBoardImageClimb)
         val overlayView = view.findViewById<HoldOverlayView>(R.id.climbOverlayView)
         val tvSelectedCount = view.findViewById<TextView>(R.id.tvSelectedCount)
@@ -37,7 +39,7 @@ class CreateClimbFragment : Fragment() {
         val btnClearSelection = view.findViewById<Button>(R.id.btnClearSelection)
         val btnSaveClimb = view.findViewById<Button>(R.id.btnSaveClimb)
 
-        // Set up grade selector
+        // Set up the grade selector
         val grades = listOf("V0", "V1", "V2", "V3", "V4", "V5",
             "V6", "V7", "V8", "V9", "V10", "V11", "V12")
         val adapter = ArrayAdapter(
@@ -48,16 +50,17 @@ class CreateClimbFragment : Fragment() {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinnerGrade.adapter = adapter
 
-        // Load image
+        // Retrieve board data from the mapping screen
         val imageUriString = arguments?.getString("imageUri")
         val boardName = arguments?.getString("boardName")
         val holdsString = arguments?.getString("holds")
 
+        // Display the board image
         if (imageUriString != null) {
             ivBoard.setImageURI(imageUriString.toUri())
         }
 
-        // Load holds from previous screen
+        // Parse and load the mapped holds into the overlay view
         if (holdsString != null) {
             val holdList = holdsString.split(";").map { pair ->
                 val (x, y) = pair.split(",")
@@ -66,39 +69,46 @@ class CreateClimbFragment : Fragment() {
             overlayView.setHolds(holdList)
         }
 
-        // Set to climb mode
+        // Enable climb mode. This allows holds to be selected not created
         overlayView.mode = HoldOverlayView.Mode.CLIMB
 
-        // Initial count display
+        // Set initial state for the selection counter
         tvSelectedCount.text = getString(R.string.holds_selected_format, 0)
 
-        // Update selected count on touch via listener
+        // Listen for selection changes and update the UI counter
         overlayView.setOnSelectionChangedListener { count ->
             tvSelectedCount.text = getString(R.string.holds_selected_format, count)
         }
 
+        // Button to deselect all holds
         btnClearSelection.setOnClickListener {
             overlayView.clearSelection()
         }
 
+        // Validate input and navigate to the climb view screen on save
         btnSaveClimb.setOnClickListener {
             val climbName = etClimbName.text.toString()
             val selectedGrade = spinnerGrade.selectedItem.toString()
             val selectedHolds = overlayView.getSelectedHolds()
 
+            // Ensure a name is entered
             if (climbName.isEmpty()) {
                 etClimbName.error = getString(R.string.error_enter_climb_name)
                 return@setOnClickListener
             }
+            
+            // Ensure at least one hold is selected
             if (selectedHolds.isEmpty()) {
                 Toast.makeText(requireContext(),
                     getString(R.string.error_select_holds), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
+            // Convert selected holds to a string format for navigation arguments
             val selectedHoldsString = selectedHolds
                 .joinToString(";") { "${it.x},${it.y}" }
 
+            // Package data and navigate to the next fragment
             val bundle = Bundle().apply {
                 putString("imageUri", imageUriString)
                 putString("boardName", boardName)

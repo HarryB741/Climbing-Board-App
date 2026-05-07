@@ -10,18 +10,28 @@ import android.view.MotionEvent
 import android.view.View
 import kotlin.math.hypot
 
+
+// A custom View that draws hold circles over a board image.
+// There are 2 modes: MAPPING and CLIMB. one to map the holds one to create climbs
+
 class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
+    // Defines whether the user is mapping new holds or selecting them for a climb
     enum class Mode { MAPPING, CLIMB }
 
     var mode: Mode = Mode.MAPPING
 
+    // Stores the coordinates of all mapped holds
     private val holds = mutableListOf<PointF>()
+    
+    // Stores the indices of holds currently selected in CLIMB mode
     private val selectedHolds = mutableSetOf<Int>()
 
-    private val holdRadius = 40f
+    // Drawing and interaction constants
+    private val holdRadius = 30f
     private val touchThreshold = 60f
 
+    // Paint styles for mapping mode (Red)
     private val mapCirclePaint = Paint().apply {
         color = Color.RED
         style = Paint.Style.STROKE
@@ -34,6 +44,20 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
         isAntiAlias = true
     }
 
+    // Paint styles for unselected holds in climb mode (Gray/Transparent)
+    private val unselectedCirclePaint = Paint().apply {
+        color = Color.argb(150, 128, 128, 128)
+        style = Paint.Style.STROKE
+        strokeWidth = 4f
+        isAntiAlias = true
+    }
+    private val unselectedFillPaint = Paint().apply {
+        color = Color.argb(60, 128, 128, 128)
+        style = Paint.Style.FILL
+        isAntiAlias = true
+    }
+
+    // Paint styles for selected holds in climb mode (Green)
     private val selectedCirclePaint = Paint().apply {
         color = Color.GREEN
         style = Paint.Style.STROKE
@@ -46,6 +70,7 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
         isAntiAlias = true
     }
 
+    // Callbacks for when the hold collection or selection changes
     private var onHoldCountChanged: ((Int) -> Unit)? = null
     private var onSelectionChanged: ((Int) -> Unit)? = null
 
@@ -59,13 +84,24 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        // Draw each hold on the canvas
         for ((index, hold) in holds.withIndex()) {
-            if (selectedHolds.contains(index)) {
-                canvas.drawCircle(hold.x, hold.y, holdRadius, selectedFillPaint)
-                canvas.drawCircle(hold.x, hold.y, holdRadius, selectedCirclePaint)
-            } else {
-                canvas.drawCircle(hold.x, hold.y, holdRadius, mapFillPaint)
-                canvas.drawCircle(hold.x, hold.y, holdRadius, mapCirclePaint)
+            when {
+                mode == Mode.MAPPING -> {
+                    // In mapping mode, all holds are red
+                    canvas.drawCircle(hold.x, hold.y, holdRadius, mapFillPaint)
+                    canvas.drawCircle(hold.x, hold.y, holdRadius, mapCirclePaint)
+                }
+                selectedHolds.contains(index) -> {
+                    // In climb mode, selected holds are green
+                    canvas.drawCircle(hold.x, hold.y, holdRadius, selectedFillPaint)
+                    canvas.drawCircle(hold.x, hold.y, holdRadius, selectedCirclePaint)
+                }
+                else -> {
+                    // In climb mode, unselected holds are gray and transparent
+                    canvas.drawCircle(hold.x, hold.y, holdRadius, unselectedFillPaint)
+                    canvas.drawCircle(hold.x, hold.y, holdRadius, unselectedCirclePaint)
+                }
             }
         }
     }
@@ -79,15 +115,18 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
         if (event.action == MotionEvent.ACTION_DOWN) {
             when (mode) {
                 Mode.MAPPING -> {
+                    // In mapping mode, any tap adds a new hold coordinate
                     holds.add(PointF(event.x, event.y))
-                    invalidate()
+                    invalidate() // Redraw the view
                     onHoldCountChanged?.invoke(holds.size)
                     performClick()
                     return true
                 }
                 Mode.CLIMB -> {
+                    // In climb mode, find the nearest hold to the tap position
                     val tappedIndex = findNearestHold(event.x, event.y)
                     if (tappedIndex != -1) {
+                        // Toggle selection of the tapped hold
                         if (selectedHolds.contains(tappedIndex)) {
                             selectedHolds.remove(tappedIndex)
                         } else {
@@ -104,6 +143,8 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
         return super.onTouchEvent(event)
     }
 
+
+    //Calculates the nearest hold index within the touchThreshold.
     private fun findNearestHold(x: Float, y: Float): Int {
         var nearestIndex = -1
         var minDistance = touchThreshold
@@ -118,22 +159,32 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
         return nearestIndex
     }
 
+
+    //Replaces the current list of holds (typically called when transitioning between screens).
     fun setHolds(newHolds: List<PointF>) {
         holds.clear()
         holds.addAll(newHolds)
         invalidate()
     }
 
+
+    //Returns the list of PointF coordinates for holds that are currently selected.
     fun getSelectedHolds(): List<PointF> = selectedHolds.map { holds[it] }
 
+
+    // Returns the full list of mapped holds.
     fun getHolds(): List<PointF> = holds.toList()
 
+
+    // Deselects all holds in CLIMB mode.
     fun clearSelection() {
         selectedHolds.clear()
         invalidate()
         onSelectionChanged?.invoke(0)
     }
 
+
+    // Clears all holds and selections.
     fun clearHolds() {
         holds.clear()
         selectedHolds.clear()
@@ -142,6 +193,8 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
         onSelectionChanged?.invoke(0)
     }
 
+
+    // Removes the most recently added hold.
     fun undoLastHold() {
         if (holds.isNotEmpty()) {
             val lastIndex = holds.size - 1
