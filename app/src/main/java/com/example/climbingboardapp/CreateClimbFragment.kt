@@ -14,7 +14,9 @@ import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.net.toUri
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import kotlinx.coroutines.launch
 
 class CreateClimbFragment : Fragment() {
 
@@ -108,16 +110,43 @@ class CreateClimbFragment : Fragment() {
             val selectedHoldsString = selectedHolds
                 .joinToString(";") { "${it.x},${it.y}" }
 
-            // Package data and navigate to the next fragment
-            val bundle = Bundle().apply {
-                putString("imageUri", imageUriString)
-                putString("boardName", boardName)
-                putString("allHolds", holdsString)
-                putString("selectedHolds", selectedHoldsString)
-                putString("climbName", climbName)
-                putString("grade", selectedGrade)
+            lifecycleScope.launch {
+                val db = AppDatabase.getDatabase(requireContext())
+
+                // Save the board first if it hasn't been saved yet
+                val boardIdFromArgs = arguments?.getInt("boardId", -1) ?: -1
+                val finalBoardId: Int
+
+                if (boardIdFromArgs == -1) {
+                    val newBoard = Board(
+                        name = boardName ?: "My Board",
+                        imageUri = imageUriString ?: "",
+                        holds = holdsString ?: ""
+                    )
+                    finalBoardId = db.boardDao().insertBoard(newBoard).toInt()
+                } else {
+                    finalBoardId = boardIdFromArgs
+                }
+
+                // Save the climb
+                val climb = Climb(
+                    boardId = finalBoardId,
+                    name = climbName,
+                    grade = selectedGrade,
+                    selectedHolds = selectedHoldsString
+                )
+                val climbId = db.climbDao().insertClimb(climb).toInt()
+
+                val bundle = Bundle().apply {
+                    putInt("climbId", climbId)
+                    putInt("boardId", finalBoardId)
+                }
+
+                requireActivity().runOnUiThread {
+                    findNavController().navigate(R.id.climbViewFragment, bundle)
+                }
             }
-            findNavController().navigate(R.id.climbViewFragment, bundle)
+
         }
     }
 }
