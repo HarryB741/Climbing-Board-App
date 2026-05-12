@@ -39,4 +39,10 @@
     <string name="not_completed">Not Completed</string>
     <string name="mark_as_completed">Mark as Completed</string>
     <string name="delete_climb">Delete Climb</string>
+    <string name="v0">V0</string>
+    <string name="tick">✓</string>
+    <string name="board_name">Board Name</string>
+    <string name="_0_climbs">0 climbs</string>
+    <string name="climbs">Climbs</string>
+    <string name="no_climbs_yet_add_a_board_and_create_a_climb">No climbs yet. Add a board and create a climb!</string>
 </resources>

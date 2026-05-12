@@ -36,7 +36,10 @@
     <fragment
         android:id="@+id/climbListFragment"
         android:name="com.example.climbingboardapp.ClimbListFragment"
-        android:label="Climbs List"
-        />
+        android:label="Climbs">
+        <action
+            android:id="@+id/action_climbList_to_climbView"
+            app:destination="@id/climbViewFragment"/>
+    </fragment>
 
 </navigation>
