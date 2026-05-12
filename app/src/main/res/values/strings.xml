@@ -34,4 +34,9 @@
     <string name="save_climb">Save Climb</string>
     <string name="error_enter_climb_name">Please enter a climb name</string>
     <string name="error_select_holds">Please select at least one hold</string>
+    <string name="climb_name">Climb Name</string>
+    <string name="grade">Grade</string>
+    <string name="not_completed">Not Completed</string>
+    <string name="mark_as_completed">Mark as Completed</string>
+    <string name="delete_climb">Delete Climb</string>
 </resources>

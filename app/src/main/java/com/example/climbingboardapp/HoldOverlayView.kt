@@ -17,13 +17,13 @@ import kotlin.math.hypot
 class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
     // Defines whether the user is mapping new holds or selecting them for a climb
-    enum class Mode { MAPPING, CLIMB }
+    enum class Mode { MAPPING, CLIMB, VIEW }
 
     var mode: Mode = Mode.MAPPING
 
     // Stores the coordinates of all mapped holds
     private val holds = mutableListOf<PointF>()
-    
+
     // Stores the indices of holds currently selected in CLIMB mode
     private val selectedHolds = mutableSetOf<Int>()
 
@@ -92,11 +92,13 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
                     canvas.drawCircle(hold.x, hold.y, holdRadius, mapFillPaint)
                     canvas.drawCircle(hold.x, hold.y, holdRadius, mapCirclePaint)
                 }
+
                 selectedHolds.contains(index) -> {
                     // In climb mode, selected holds are green
                     canvas.drawCircle(hold.x, hold.y, holdRadius, selectedFillPaint)
                     canvas.drawCircle(hold.x, hold.y, holdRadius, selectedCirclePaint)
                 }
+
                 else -> {
                     // In climb mode, unselected holds are gray and transparent
                     canvas.drawCircle(hold.x, hold.y, holdRadius, unselectedFillPaint)
@@ -122,6 +124,7 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
                     performClick()
                     return true
                 }
+
                 Mode.CLIMB -> {
                     // In climb mode, find the nearest hold to the tap position
                     val tappedIndex = findNearestHold(event.x, event.y)
@@ -138,14 +141,17 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
                         return true
                     }
                 }
+
+                Mode.VIEW -> {
+                    return false
+                }
             }
         }
         return super.onTouchEvent(event)
     }
 
-
     //Calculates the nearest hold index within the touchThreshold.
-    private fun findNearestHold(x: Float, y: Float): Int {
+    fun findNearestHold(x: Float, y: Float): Int {
         var nearestIndex = -1
         var minDistance = touchThreshold
 
@@ -204,5 +210,18 @@ class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, at
             onHoldCountChanged?.invoke(holds.size)
             onSelectionChanged?.invoke(selectedHolds.size)
         }
+    }
+
+
+    fun setSelectedHoldPositions(selected: List<PointF>) {
+        selectedHolds.clear()
+        for (selectedHold in selected) {
+            val index = holds.indexOfFirst { hold ->
+                (kotlin.math.abs(hold.x - selectedHold.x) < 1f) &&
+                        (kotlin.math.abs(hold.y - selectedHold.y) < 1f)
+            }
+            if (index != -1) selectedHolds.add(index)
+        }
+        invalidate()
     }
 }
