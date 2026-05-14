@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="16dp"
-    tools:context=".CreateClimbFragment">
+    tools:context=".CreateClimbFragment"
+    android:background="@color/background_dark">
 
     <TextView
         android:id="@+id/tvCreateClimbHeader"
@@ -14,9 +15,12 @@
         android:text="@string/create_climb_screen_title"
         android:textSize="24sp"
         android:textStyle="bold"
+        android:layout_marginTop="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:textColor="@color/text_primary"
+        style="@style/TitleText"/>
 
     <FrameLayout
         android:id="@+id/frameBoardClimb"
@@ -50,7 +54,8 @@
         android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@id/frameBoardClimb"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        android:textColor="@color/text_secondary"/>
 
     <TextView
         android:id="@+id/tvSelectedCount"
@@ -61,7 +66,8 @@
         android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@id/tvCreateClimbTitle"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        android:textColor="@color/text_secondary"/>
 
     <EditText
         android:id="@+id/etClimbName"
@@ -71,9 +77,11 @@
         android:autofillHints="name"
         android:hint="@string/climb_name_hint"
         android:inputType="text"
-        app:layout_constraintTop_toBottomOf="@id/tvSelectedCount"
+        android:textColor="@color/text_secondary"
+        android:textColorHint="@color/text_secondary"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSelectedCount" />
 
     <Spinner
         android:id="@+id/spinnerGrade"
@@ -86,7 +94,6 @@
 
     <Button
         android:id="@+id/btnClearSelection"
-        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"

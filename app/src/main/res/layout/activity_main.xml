@@ -18,6 +18,9 @@
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:menu="@menu/bottom_nav_menu" />
+        android:background="@color/nav_bar_bg"
+        app:itemIconTint="@color/nav_item_colour"
+        app:itemTextColor="@color/nav_item_colour"
+        app:menu="@menu/bottom_nav_menu"/>
 
 </LinearLayout>

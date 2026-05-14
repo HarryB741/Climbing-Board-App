@@ -9,8 +9,8 @@
     <string name="map_your_board_and_create_climbs">Map your board and create climbs!</string>
     <string name="add_a_board">Add a Board</string>
     <string name="add_a_new_board">Add a New Board</string>
-    <string name="take_a_photo">Take a Photo</string>
-    <string name="choose_from_gallery">Choose from Gallery</string>
+    <string name="take_a_photo">Camera</string>
+    <string name="choose_from_gallery">Gallery</string>
     <string name="enter_board_name">Enter board name</string>
     <string name="save_board">Save Board</string>
     <string name="board_preview_desc">Board Preview</string>

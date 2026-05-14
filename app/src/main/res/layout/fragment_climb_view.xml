@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="16dp"
-    tools:context=".ClimbViewFragment">
+    tools:context=".ClimbViewFragment"
+    android:background="@color/background_dark">
 
     <TextView
         android:id="@+id/tvClimbName"
@@ -14,9 +15,12 @@
         android:text="@string/climb_name"
         android:textSize="24sp"
         android:textStyle="bold"
+        android:layout_marginTop="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:textColor="@color/text_primary"
+        style="@style/TitleText"/>
 
     <FrameLayout
         android:id="@+id/frameBoardView"
@@ -50,7 +54,8 @@
         android:textSize="18sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/frameBoardView" />
+        app:layout_constraintTop_toBottomOf="@id/frameBoardView"
+        android:textColor="@color/text_secondary"/>
 
     <TextView
         android:id="@+id/tvCompletionStatus"
@@ -61,7 +66,8 @@
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvClimbGrade" />
+        app:layout_constraintTop_toBottomOf="@id/tvClimbGrade"
+        android:textColor="@color/text_secondary"/>
 
     <Button
         android:id="@+id/btnMarkCompleted"

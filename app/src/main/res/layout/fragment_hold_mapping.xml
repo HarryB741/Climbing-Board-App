@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="16dp"
-    tools:context=".HoldMappingFragment">
+    tools:context=".HoldMappingFragment"
+    android:background="@color/background_dark">
 
     <TextView
         android:id="@+id/tvHoldMappingTitle"
@@ -14,9 +15,12 @@
         android:text="@string/map_holds"
         android:textSize="24sp"
         android:textStyle="bold"
+        android:layout_marginTop="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:textColor="@color/text_primary"
+        style="@style/TitleText"/>
 
     <FrameLayout
         android:id="@+id/frameBoard"
@@ -48,9 +52,11 @@
         android:layout_marginTop="12dp"
         android:layout_marginBottom="8dp"
         android:text="@string/tap_image_to_add_hold"
+        android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/frameBoard"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        android:textColor="@color/text_secondary"/>
 
     <TextView
         android:id="@+id/tvHoldCount"
@@ -61,7 +67,8 @@
         android:text="@string/holds_mapped_0"
         app:layout_constraintTop_toBottomOf="@id/tvInstruction"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        android:textColor="@color/text_secondary"/>
 
     <LinearLayout
         android:id="@+id/llButtons"

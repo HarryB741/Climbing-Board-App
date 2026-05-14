@@ -3,17 +3,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="@color/background_dark">
 
     <TextView
         android:id="@+id/tvWelcome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
         android:layout_marginBottom="4dp"
         android:text="My Boards"
         android:textSize="28sp"
-        android:textStyle="bold"
-        android:layout_gravity="center_horizontal"/>
+        android:layout_gravity="center_horizontal"
+        style="@style/TitleText"/>
 
     <TextView
         android:id="@+id/tvSubtitle"
@@ -21,8 +23,10 @@
         android:layout_height="wrap_content"
         android:text="Add a new board or tap an existing one to create climbs!"
         android:textSize="14sp"
+        android:textStyle="bold"
         android:layout_marginBottom="16dp"
-        android:layout_gravity="center_horizontal"/>
+        android:layout_gravity="center_horizontal"
+        android:textColor="@color/text_secondary"/>
 
     <TextView
         android:id="@+id/tvEmptyState"
@@ -33,7 +37,8 @@
         android:gravity="center"
         android:visibility="gone"
         android:layout_marginTop="64dp"
-        android:layout_marginBottom="16dp"/>
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/text_secondary"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewBoards"

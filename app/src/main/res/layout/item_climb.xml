@@ -7,8 +7,9 @@
     android:layout_marginBottom="2dp"
     android:layout_marginStart="24dp"
     android:layout_marginEnd="8dp"
-    app:cardCornerRadius="6dp"
-    app:cardElevation="1dp">
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#16213E">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -31,17 +32,21 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/climb_name"
-                android:textColor="#333333"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/press_start_2p_regular"
+                android:layout_marginBottom="6dp"/>
 
             <TextView
                 android:id="@+id/tvClimbItemGrade"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/v0"
-                android:textColor="#757575"
-                android:textSize="14sp" />
+                android:textColor="@color/purple_accent"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                />
 
         </LinearLayout>
 
@@ -50,13 +55,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="✓"
-            android:textColor="#4CAF50"
+            android:textColor="@color/success_green"
             android:textSize="20sp"
             android:textStyle="bold"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 </androidx.cardview.widget.CardView>

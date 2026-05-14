@@ -2,8 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:background="@color/background_dark">
 
     <TextView
         android:id="@+id/tvAddBoardTitle"
@@ -11,24 +13,26 @@
         android:layout_height="wrap_content"
         android:text="@string/add_board"
         android:textSize="24sp"
-        android:textStyle="bold"
+        android:layout_marginTop="6dp"
         android:layout_marginBottom="16dp"
-        android:layout_gravity="center_horizontal"/>
+        android:layout_gravity="center_horizontal"
+        style="@style/TitleText"/>
 
     <ImageView
         android:id="@+id/ivBoardPreview"
         android:layout_width="match_parent"
         android:layout_height="250dp"
-        android:scaleType="centerCrop"
-        android:background="#DDDDDD"
         android:layout_marginBottom="16dp"
-        android:contentDescription="@string/board_preview_desc"/>
+        android:background="#272C55"
+        android:contentDescription="@string/board_preview_desc"
+        android:scaleType="centerCrop" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/select_from"
-        android:layout_marginBottom="8dp"/>
+        android:layout_marginBottom="8dp"
+        android:textColor="@color/text_secondary"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -42,7 +46,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
-            android:text="@string/take_a_photo" />
+            android:text="@string/take_a_photo"
+            app:icon="@drawable/ic_camera"/>
 
         <Button
             android:id="@+id/btnChooseGallery"
@@ -50,14 +55,16 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="8dp"
-            android:text="@string/choose_from_gallery" />
+            android:text="@string/choose_from_gallery"
+            app:icon="@drawable/ic_gallery"/>/>
     </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/board_name_label"
-        android:layout_marginBottom="8dp"/>
+        android:layout_marginBottom="8dp"
+        android:textColor="@color/text_secondary"/>
 
     <EditText
         android:id="@+id/etBoardName"
@@ -65,9 +72,10 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
         android:hint="@string/enter_board_name"
+        android:importantForAutofill="no"
         android:inputType="text"
         android:minHeight="48dp"
-        android:importantForAutofill="no" />
+        android:textColorHint="@color/text_secondary" />
 
     <Button
         android:id="@+id/btnSaveBoard"

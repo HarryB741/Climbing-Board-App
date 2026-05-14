@@ -7,50 +7,51 @@
     android:layout_marginBottom="4dp"
     android:layout_marginStart="8dp"
     android:layout_marginEnd="8dp"
-    app:cardCornerRadius="8dp"
-    app:cardElevation="2dp"
-    app:cardBackgroundColor="#E0E0E0">
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="#0F3460">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="12dp">
+        android:padding="14dp">
 
         <TextView
             android:id="@+id/tvBoardHeaderName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/board_name"
-            android:textColor="#212121"
-            android:textSize="18sp"
+            android:textColor="@color/purple_accent"
+            android:textSize="12sp"
             android:textStyle="bold"
+            android:fontFamily="@font/press_start_2p_regular"
+            android:layout_marginBottom="6dp"
             app:layout_constraintEnd_toStartOf="@+id/btnAddClimb"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"/>
 
         <TextView
             android:id="@+id/tvBoardHeaderCount"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/_0_climbs"
-            android:textColor="#616161"
-            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:textSize="18sp"
             app:layout_constraintEnd_toStartOf="@+id/btnAddClimb"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvBoardHeaderName" />
+            app:layout_constraintTop_toBottomOf="@id/tvBoardHeaderName"/>
 
         <Button
             android:id="@+id/btnAddClimb"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/PurpleButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="+ Add Climb"
-            android:textColor="#1976D2"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:textSize="10sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 </androidx.cardview.widget.CardView>
