@@ -55,8 +55,8 @@
             android:id="@+id/action_climbList_to_climbView"
             app:destination="@id/climbViewFragment"/>
         <action
-            android:id="@+id/action_home_to_climbList"
-            app:destination="@id/climbListFragment"/>
+            android:id="@+id/action_climbList_to_createClimb"
+            app:destination="@id/createClimbFragment"/>
     </fragment>
 
 </navigation>

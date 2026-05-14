@@ -28,13 +28,24 @@ class ClimbListFragment : Fragment() {
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerViewClimbs)
         val tvEmptyState = view.findViewById<TextView>(R.id.tvEmptyState)
 
-        val adapter = ClimbListAdapter { climb, boardId ->
-            val bundle = Bundle().apply {
-                putInt("climbId", climb.id)
-                putInt("boardId", boardId)
+        val adapter = ClimbListAdapter(
+            onClimbClick = { climb, boardId ->
+                val bundle = Bundle().apply {
+                    putInt("climbId", climb.id)
+                    putInt("boardId", boardId)
+                }
+                findNavController().navigate(R.id.action_climbList_to_climbView, bundle)
+            },
+            onAddClimbClick = { board ->
+                val bundle = Bundle().apply {
+                    putInt("boardId", board.id)
+                    putString("boardName", board.name)
+                    putString("imageUri", board.imageUri)
+                    putString("holds", board.holds)
+                }
+                findNavController().navigate(R.id.action_climbList_to_createClimb, bundle)
             }
-            findNavController().navigate(R.id.action_climbList_to_climbView, bundle)
-        }
+        )
 
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         recyclerView.adapter = adapter

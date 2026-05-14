@@ -8,7 +8,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class ClimbListAdapter(
-    private val onClimbClick: (Climb, Int) -> Unit
+    private val onClimbClick: (Climb, Int) -> Unit,
+    private val onAddClimbClick: (Board) -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -72,6 +73,9 @@ class ClimbListAdapter(
             itemView.findViewById<TextView>(R.id.tvBoardHeaderName).text = item.board.name
             itemView.findViewById<TextView>(R.id.tvBoardHeaderCount).text =
                 "${item.climbCount} ${if (item.climbCount == 1) "climb" else "climbs"}"
+            itemView.findViewById<View>(R.id.btnAddClimb).setOnClickListener {
+                onAddClimbClick(item.board)
+            }
         }
     }
 

@@ -1,26 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="12dp"
-    android:background="#E0E0E0">
+    android:layout_marginTop="12dp"
+    android:layout_marginBottom="4dp"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#E0E0E0">
 
-    <TextView
-        android:id="@+id/tvBoardHeaderName"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/board_name"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#333333"/>
+        android:padding="12dp">
 
-    <TextView
-        android:id="@+id/tvBoardHeaderCount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/_0_climbs"
-        android:textSize="12sp"
-        android:textColor="#666666"/>
+        <TextView
+            android:id="@+id/tvBoardHeaderName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/board_name"
+            android:textColor="#212121"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@+id/btnAddClimb"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/tvBoardHeaderCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/_0_climbs"
+            android:textColor="#616161"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toStartOf="@+id/btnAddClimb"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvBoardHeaderName" />
+
+        <Button
+            android:id="@+id/btnAddClimb"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+ Add Climb"
+            android:textColor="#1976D2"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>
