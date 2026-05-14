@@ -12,15 +12,17 @@
         android:layout_marginBottom="4dp"
         android:text="My Boards"
         android:textSize="28sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal"/>
 
     <TextView
         android:id="@+id/tvSubtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tap a board to create climbs"
+        android:text="Add a new board or tap an existing one to create climbs!"
         android:textSize="14sp"
-        android:layout_marginBottom="16dp"/>
+        android:layout_marginBottom="16dp"
+        android:layout_gravity="center_horizontal"/>
 
     <TextView
         android:id="@+id/tvEmptyState"
@@ -43,7 +45,7 @@
         android:id="@+id/btnAddBoard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="+ Add a New Board"
+        android:text="Add a Board"
         android:layout_marginTop="12dp"/>
 
 </LinearLayout>
