@@ -3,22 +3,24 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#F5F5F5">
+    android:padding="12dp"
+    android:background="#E0E0E0">
 
     <TextView
         android:id="@+id/tvBoardHeaderName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/board_name"
-        android:textSize="18sp"
-        android:textStyle="bold"/>
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#333333"/>
 
     <TextView
         android:id="@+id/tvBoardHeaderCount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/_0_climbs"
-        android:textSize="13sp"/>
+        android:textSize="12sp"
+        android:textColor="#666666"/>
 
 </LinearLayout>

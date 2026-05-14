@@ -54,17 +54,25 @@ class ClimbListFragment : Fragment() {
 
     private fun loadClimbs(adapter: ClimbListAdapter, tvEmptyState: TextView) {
         val db = AppDatabase.getDatabase(requireContext())
+        val targetBoardId = arguments?.getInt("boardId", -1) ?: -1
+        
         lifecycleScope.launch {
-            val boards = db.boardDao().getAllBoards()
+            val boards = if (targetBoardId != -1) {
+                db.boardDao().getBoardById(targetBoardId)?.let { listOf(it) } ?: emptyList()
+            } else {
+                db.boardDao().getAllBoards()
+            }
+            
             val climbsByBoard = mutableMapOf<Int, List<Climb>>()
             for (board in boards) {
                 climbsByBoard[board.id] = db.climbDao().getClimbsForBoard(board.id)
             }
             val totalClimbs = climbsByBoard.values.sumOf { it.size }
             requireActivity().runOnUiThread {
-                if (totalClimbs == 0 && boards.isEmpty()) {
+                if (totalClimbs == 0 && (boards.isEmpty() || targetBoardId != -1)) {
+                    tvEmptyState.text = if (targetBoardId != -1) "No climbs created for this board yet." else "No boards created yet."
                     tvEmptyState.visibility = View.VISIBLE
-                    adapter.submitData(emptyList(), emptyMap())
+                    adapter.submitData(boards, climbsByBoard) // Still submit boards to show headers if we want
                 } else {
                     tvEmptyState.visibility = View.GONE
                     adapter.submitData(boards, climbsByBoard)

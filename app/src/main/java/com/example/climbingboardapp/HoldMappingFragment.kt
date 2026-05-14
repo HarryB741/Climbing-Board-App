@@ -73,10 +73,14 @@ class HoldMappingFragment : Fragment() {
             // Turn holds into a string format (x1,y1;x2,y2) for passing between fragments
             val holdsString = holds.joinToString(";") { "${it.x},${it.y}" }
 
+            val existingBoardId = arguments?.getInt("boardId", -1) ?: -1
+
             val bundle = Bundle().apply {
                 putString("imageUri", imageUriString)
                 putString("boardName", boardName)
                 putString("holds", holdsString)
+                if (existingBoardId != -1) putInt("boardId", existingBoardId)
+
             }
             findNavController().navigate(R.id.createClimbFragment, bundle)
         }

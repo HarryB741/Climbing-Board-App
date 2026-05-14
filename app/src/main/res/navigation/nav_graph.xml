@@ -7,8 +7,22 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.climbingboardapp.HomeFragment"
-        android:label="Home"
-        />
+        android:label="Home">
+        <action
+            android:id="@+id/action_home_to_addBoard"
+            app:destination="@id/addBoardFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false"
+            app:launchSingleTop="true"/>
+        <action
+            android:id="@+id/action_home_to_holdMapping"
+            app:destination="@id/holdMappingFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false"/>
+        <action
+            android:id="@+id/action_home_to_climbList"
+            app:destination="@id/climbListFragment"/>
+    </fragment>
 
     <fragment
         android:id="@+id/addBoardFragment"
@@ -40,6 +54,9 @@
         <action
             android:id="@+id/action_climbList_to_climbView"
             app:destination="@id/climbViewFragment"/>
+        <action
+            android:id="@+id/action_home_to_climbList"
+            app:destination="@id/climbListFragment"/>
     </fragment>
 
 </navigation>

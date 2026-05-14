@@ -15,6 +15,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
 import androidx.navigation.fragment.findNavController
 import java.io.File
+import java.io.FileOutputStream
 
 
 class AddBoardFragment : Fragment() {
@@ -26,10 +27,29 @@ class AddBoardFragment : Fragment() {
         ActivityResultContracts.GetContent()
     ) { uri ->
         if (uri != null) {
-            selectedImageUri = uri
-            val imageView = view?.findViewById<ImageView>(R.id.ivBoardPreview)
-            imageView?.setImageURI(uri)
-            imageView?.visibility = View.VISIBLE
+            val permanentUri = copyImageToAppStorage(uri)
+            if (permanentUri != null) {
+                selectedImageUri = permanentUri
+                val imageView = view?.findViewById<ImageView>(R.id.ivBoardPreview)
+                imageView?.setImageURI(permanentUri)
+                imageView?.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    private fun copyImageToAppStorage(sourceUri: Uri): Uri? {
+        return try {
+            val inputStream = requireContext().contentResolver.openInputStream(sourceUri)
+            val fileName = "board_${System.currentTimeMillis()}.jpg"
+            val outputFile = File(requireContext().filesDir, fileName)
+            val outputStream = FileOutputStream(outputFile)
+            inputStream?.copyTo(outputStream)
+            inputStream?.close()
+            outputStream.close()
+            Uri.fromFile(outputFile)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
         }
     }
 
