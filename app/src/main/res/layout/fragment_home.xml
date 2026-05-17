@@ -7,26 +7,45 @@
     android:background="@color/background_dark">
 
     <TextView
-        android:id="@+id/tvWelcome"
+        android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:layout_marginBottom="4dp"
-        android:text="My Boards"
+        android:layout_marginBottom="12dp"
+        android:text="@string/app_name"
         android:textSize="28sp"
         android:layout_gravity="center_horizontal"
         style="@style/TitleText"/>
 
     <TextView
-        android:id="@+id/tvSubtitle"
+        android:id="@+id/tvWelcomeMessage"
+        style="@style/SubtitleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Add a new board or tap an existing one to create climbs!"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"
         android:layout_gravity="center_horizontal"
-        android:textColor="@color/text_secondary"/>
+        android:layout_marginBottom="0dp"
+        android:gravity="center"
+        android:text="@string/welcome_to_board_bot"
+        android:textSize="10sp" />
+
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="0dp"
+        android:layout_marginBottom="0dp"
+        android:contentDescription="@string/app_name"
+        android:src="@mipmap/ic_launcher" />
+
+    <TextView
+        android:id="@+id/tvMyBoardsHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/my_boards"
+        android:textSize="18sp"
+        android:layout_marginBottom="8dp"
+        style="@style/TitleText"/>
 
     <TextView
         android:id="@+id/tvEmptyState"
@@ -36,7 +55,7 @@
         android:textSize="16sp"
         android:gravity="center"
         android:visibility="gone"
-        android:layout_marginTop="64dp"
+        android:layout_marginTop="32dp"
         android:layout_marginBottom="16dp"
         android:textColor="@color/text_secondary"/>
 
@@ -50,7 +69,7 @@
         android:id="@+id/btnAddBoard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Add a Board"
+        android:text="@string/add_board"
         android:layout_marginTop="12dp"/>
 
 </LinearLayout>

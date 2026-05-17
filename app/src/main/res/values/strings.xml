@@ -1,11 +1,11 @@
 <resources>
-    <string name="app_name">ClimbingBoardApp</string>
+    <string name="app_name">Board Bot</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="home">Home</string>
     <string name="add_board">Add Board</string>
     <string name="climbs_list">Climbs List</string>
-    <string name="climbing_board_app">Climbing Board App</string>
+    <string name="climbing_board_app">Board Bot</string>
     <string name="map_your_board_and_create_climbs">Map your board and create climbs!</string>
     <string name="add_a_board">Add a Board</string>
     <string name="add_a_new_board">Add a New Board</string>
@@ -45,4 +45,6 @@
     <string name="_0_climbs">0 climbs</string>
     <string name="climbs">Climbs</string>
     <string name="no_climbs_yet_add_a_board_and_create_a_climb">No climbs yet. Add a board and create a climb!</string>
+    <string name="welcome_to_board_bot">Your board climbing companion!</string>
+    <string name="my_boards">My Boards</string>
 </resources>

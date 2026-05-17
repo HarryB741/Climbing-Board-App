@@ -12,11 +12,12 @@ import kotlin.math.hypot
 
 
 // A custom View that draws hold circles over a board image.
-// There are 2 modes: MAPPING and CLIMB. one to map the holds one to create climbs
+// There are 3 modes: MAPPING, CLIMB and VIEW.
+// one to map the holds, one to create climbs, one to view climbs
 
 class HoldOverlayView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
-    // Defines whether the user is mapping new holds or selecting them for a climb
+    // Defines whether the user is mapping holds, selecting them for a climb, or viewing a climb
     enum class Mode { MAPPING, CLIMB, VIEW }
 
     var mode: Mode = Mode.MAPPING
