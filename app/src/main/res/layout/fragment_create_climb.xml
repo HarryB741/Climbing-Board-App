@@ -10,23 +10,23 @@
 
     <TextView
         android:id="@+id/tvCreateClimbHeader"
+        style="@style/TitleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="26dp"
         android:text="@string/create_climb_screen_title"
+        android:textColor="@color/text_primary"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:layout_marginTop="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:textColor="@color/text_primary"
-        style="@style/TitleText"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <FrameLayout
         android:id="@+id/frameBoardClimb"
         android:layout_width="0dp"
-        android:layout_height="300dp"
-        android:layout_marginTop="16dp"
+        android:layout_height="500dp"
+        android:layout_marginTop="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvCreateClimbHeader">
@@ -73,13 +73,14 @@
         android:id="@+id/etClimbName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="0dp"
         android:autofillHints="name"
         android:hint="@string/climb_name_hint"
         android:inputType="text"
         android:textColor="@color/text_secondary"
         android:textColorHint="@color/text_secondary"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvSelectedCount" />
 
@@ -96,7 +97,7 @@
         android:id="@+id/btnClearSelection"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:text="@string/clear_selection"
         app:layout_constraintTop_toBottomOf="@id/spinnerGrade"
         app:layout_constraintEnd_toEndOf="parent"

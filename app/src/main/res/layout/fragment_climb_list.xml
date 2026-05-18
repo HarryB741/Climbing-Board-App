@@ -9,10 +9,10 @@
     <TextView
         android:id="@+id/tvClimbListTitle"
         style="@style/TitleText"
-        android:layout_marginTop="6dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
+        android:layout_marginTop="26dp"
         android:layout_marginBottom="16dp"
         android:text="@string/climbs"
         android:textSize="24sp" />
