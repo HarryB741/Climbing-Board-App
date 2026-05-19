@@ -1,35 +1,21 @@
 package com.example.climbingboardapp
 
+import android.app.AlertDialog
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.launch
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
 
-/**
- * A simple [Fragment] subclass.
- * Use the [HomeFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class HomeFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
 
     override fun onCreateView( //Loads the XML layout and returns it as the visible screen
         inflater: LayoutInflater, container: ViewGroup?,
@@ -44,32 +30,94 @@ class HomeFragment : Fragment() {
 
         super.onViewCreated(view, savedInstanceState)
 
+        val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerViewBoards)
+        val tvEmptyState = view.findViewById<TextView>(R.id.tvEmptyState)
         val btnAddBoard = view.findViewById<Button>(R.id.btnAddBoard)
         //Finds the button using the id
 
+        val adapter = BoardAdapter(
+            onBoardClick = { board ->
+                val bundle = Bundle().apply {
+                    putInt("boardId", board.id)
+                }
+                findNavController().navigate(R.id.action_home_to_climbList, bundle)
+            },
+            onDeleteClick = { board ->
+                showDeleteConfirmation(board)
+            }
+        )
+
+        recyclerView.layoutManager = LinearLayoutManager(requireContext())
+        recyclerView.adapter = adapter
+
         btnAddBoard.setOnClickListener { // When the user clicks this is run
-            findNavController().navigate(R.id.addBoardFragment)
+            findNavController().navigate(R.id.action_home_to_addBoard)
             //Switch to the Add Board screen/fragment
+        }
+
+        loadBoards(adapter, tvEmptyState)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val recyclerView = view?.findViewById<RecyclerView>(R.id.recyclerViewBoards)
+        val tvEmptyState = view?.findViewById<TextView>(R.id.tvEmptyState)
+        val adapter = recyclerView?.adapter as? BoardAdapter
+        if (adapter != null && tvEmptyState != null) {
+            loadBoards(adapter, tvEmptyState)
         }
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment HomeFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            HomeFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+    private fun loadBoards(adapter: BoardAdapter, tvEmptyState: TextView) {
+        val db = AppDatabase.getDatabase(requireContext())
+        lifecycleScope.launch {
+            val boards = db.boardDao().getAllBoards()
+            val climbCounts = mutableMapOf<Int, Int>()
+            for (board in boards) {
+                climbCounts[board.id] =
+                    db.climbDao().getClimbsForBoard(board.id).size
+            }
+            requireActivity().runOnUiThread {
+                if (boards.isEmpty()) {
+                    tvEmptyState.visibility = View.VISIBLE
+                } else {
+                    tvEmptyState.visibility = View.GONE
+                }
+                adapter.submitData(boards, climbCounts)
+            }
+        }
+    }
+
+    private fun showDeleteConfirmation(board: Board) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Delete Board")
+            .setMessage(
+                "Are you sure you want to delete '${board.name}'? "
+            )
+            .setPositiveButton("Delete") { _, _ ->
+                deleteBoard(board)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun deleteBoard(board: Board) {
+        val db = AppDatabase.getDatabase(requireContext())
+        lifecycleScope.launch {
+            val climbs = db.climbDao().getClimbsForBoard(board.id)
+            for (climb in climbs) {
+                db.climbDao().deleteClimb(climb)
+            }
+            db.boardDao().deleteBoard(board)
+            val recyclerView = view?.findViewById<RecyclerView>(R.id.recyclerViewBoards)
+            val tvEmptyState = view?.findViewById<TextView>(R.id.tvEmptyState)
+            val adapter = recyclerView?.adapter as? BoardAdapter
+            if (adapter != null && tvEmptyState != null) {
+                requireActivity().runOnUiThread {
+                    loadBoards(adapter, tvEmptyState)
                 }
             }
+        }
     }
+
 }

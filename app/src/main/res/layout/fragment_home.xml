@@ -1,40 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
     android:orientation="vertical"
-    android:padding="24dp"
-    tools:context=".HomeFragment">
-
-    <!-- TODO: Update blank fragment layout -->
+    android:padding="16dp"
+    android:background="@color/background_dark">
 
     <TextView
-        android:id="@+id/textWelcome"
+        android:id="@+id/tvTitle"
+        style="@style/TitleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="26dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/app_name"
+        android:textSize="28sp" />
+
+    <TextView
+        android:id="@+id/tvWelcomeMessage"
+        style="@style/SubtitleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="0dp"
+        android:gravity="center"
+        android:text="@string/welcome_to_board_bot"
+        android:textSize="10sp" />
+
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="0dp"
+        android:layout_marginBottom="0dp"
+        android:contentDescription="@string/app_name"
+        android:src="@mipmap/ic_launcher" />
+
+    <TextView
+        android:id="@+id/tvMyBoardsHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/my_boards"
+        android:textSize="18sp"
+        android:layout_marginBottom="8dp"
+        style="@style/TitleText"/>
+
+    <TextView
+        android:id="@+id/tvEmptyState"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:text="No boards yet. Tap 'Add Board' below to get started!"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_marginTop="32dp"
         android:layout_marginBottom="16dp"
-        android:gravity="center"
-        android:text="@string/climbing_board_app"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:textColor="@color/text_secondary"/>
 
-    <TextView
-        android:id="@+id/textSubtitle"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewBoards"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="48dp"
-        android:gravity="center"
-        android:text="@string/map_your_board_and_create_climbs"
-        android:textSize="16sp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
 
     <Button
         android:id="@+id/btnAddBoard"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="32dp"
-        android:paddingEnd="32dp"
-        android:text="@string/add_a_board" />
+        android:text="@string/add_board"
+        android:layout_marginTop="12dp"/>
 
 </LinearLayout>

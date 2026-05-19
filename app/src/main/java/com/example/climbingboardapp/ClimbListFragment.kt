@@ -5,55 +5,90 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.launch
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [ClimbListFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class ClimbListFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_climb_list, container, false)
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ClimbListFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            ClimbListFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerViewClimbs)
+        val tvEmptyState = view.findViewById<TextView>(R.id.tvEmptyState)
+
+        val adapter = ClimbListAdapter(
+            onClimbClick = { climb, boardId ->
+                val bundle = Bundle().apply {
+                    putInt("climbId", climb.id)
+                    putInt("boardId", boardId)
+                }
+                findNavController().navigate(R.id.action_climbList_to_climbView, bundle)
+            },
+            onAddClimbClick = { board ->
+                val bundle = Bundle().apply {
+                    putInt("boardId", board.id)
+                    putString("boardName", board.name)
+                    putString("imageUri", board.imageUri)
+                    putString("holds", board.holds)
+                }
+                findNavController().navigate(R.id.action_climbList_to_createClimb, bundle)
+            }
+        )
+
+        recyclerView.layoutManager = LinearLayoutManager(requireContext())
+        recyclerView.adapter = adapter
+
+        loadClimbs(adapter, tvEmptyState)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val recyclerView = view?.findViewById<RecyclerView>(R.id.recyclerViewClimbs)
+        val tvEmptyState = view?.findViewById<TextView>(R.id.tvEmptyState)
+        val adapter = recyclerView?.adapter as? ClimbListAdapter
+        if (adapter != null && tvEmptyState != null) {
+            loadClimbs(adapter, tvEmptyState)
+        }
+    }
+
+    private fun loadClimbs(adapter: ClimbListAdapter, tvEmptyState: TextView) {
+        val db = AppDatabase.getDatabase(requireContext())
+        val targetBoardId = arguments?.getInt("boardId", -1) ?: -1
+        
+        lifecycleScope.launch {
+            val boards = if (targetBoardId != -1) {
+                db.boardDao().getBoardById(targetBoardId)?.let { listOf(it) } ?: emptyList()
+            } else {
+                db.boardDao().getAllBoards()
+            }
+            
+            val climbsByBoard = mutableMapOf<Int, List<Climb>>()
+            for (board in boards) {
+                climbsByBoard[board.id] = db.climbDao().getClimbsForBoard(board.id)
+            }
+            val totalClimbs = climbsByBoard.values.sumOf { it.size }
+            requireActivity().runOnUiThread {
+                if (totalClimbs == 0 && (boards.isEmpty() || targetBoardId != -1)) {
+                    tvEmptyState.text = if (targetBoardId != -1) "No climbs created for this board yet." else "No boards created yet."
+                    tvEmptyState.visibility = View.VISIBLE
+                    adapter.submitData(boards, climbsByBoard) // Still submit boards to show headers if we want
+                } else {
+                    tvEmptyState.visibility = View.GONE
+                    adapter.submitData(boards, climbsByBoard)
                 }
             }
+        }
     }
 }
